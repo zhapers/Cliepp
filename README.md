@@ -15,6 +15,7 @@
     <a href="https://github.com/zhapers/Cliepp/releases/latest"><strong>⬇️ Download Portable</strong></a> &nbsp;·&nbsp;
     <a href="#-bahasa-indonesia">Bahasa Indonesia</a> &nbsp;·&nbsp;
     <a href="#-english">English</a> &nbsp;·&nbsp;
+    <a href="#-spesifikasi--requirements">Requirements</a> &nbsp;·&nbsp;
     <a href="#-alur-kerja--pipeline">Pipeline</a>
   </p>
 </div>
@@ -46,7 +47,7 @@ Aplikasi desktop Windows untuk memotong video panjang (file lokal atau tautan Yo
 | Kategori | Kemampuan |
 |---|---|
 | **AI Highlights & Sosial Media** | Pilih **1–30 klip** sekaligus berdasarkan prompt (*Moments to find*) atau otomatis, lengkap dengan skor viral `0–100`, kalimat hook, serta deskripsi + tagar siap upload. |
-| **Transkrip & Pemilih Model Whisper** | Bebas pilih model Whisper multibahasa di **Pengaturan > Transkrip** (**Low**: `small`, **Medium**: `Turbo INT8`, **Best**: `Large-v3 Turbo`, atau tempel link HuggingFace kustom), deteksi **2–6 pembicara**, terjemahan AI, periksa ejaan AI, serta edit kata timeline & **Spasi = kata baru otomatis**. |
+| **Transkrip & Pemilih Model Whisper** | Bebas pilih model Whisper multibahasa di **Pengaturan > Transkrip** (**Low**: `small`, **Medium**: `Turbo INT8`, **Best**: `Large-v3 Turbo`, atau tempel link HuggingFace kustom) serta pilih folder simpan di drive mana saja (`C:\`/`D:\`), deteksi **2–6 pembicara**, terjemahan AI, periksa ejaan AI, & **Spasi = kata baru otomatis**. |
 | **Dual Preview & Tata Letak** | Pratinjau ganda ala OBS (**EDIT** + **OUTPUT** hasil export), default **Split 35% / 65%** yang bisa digeser & disimpan sebagai preset, *face tracking* MediaPipe, PiP, Blur, Center, dan *Safe Area Guides* TikTok/Reels/Shorts. |
 | **Timeline & Audio/SFX** | Track Video, Audio & SFX dengan waveform, *fade in/out*, keyframe volume, transisi halus antar segmen (`Fade`, `Fade White`, `Fade Black`, `Slide`), overlay teks/gambar/video/cutout (*background removal*), serta tombol cepat `+ Tambah klip custom`. |
 | **Animasi Takarir & Brand Kit** | Preset gaya + animasi (`Pop`, `Bounce`, `Highlight`, `Fade`, `Rise`, `Zoom`, `Typewriter`), pemakaian font sistem Windows apa saja, logo watermark, intro/outro otomatis, dan penyesuaian Hook. |
@@ -58,7 +59,7 @@ Aplikasi desktop Windows untuk memotong video panjang (file lokal atau tautan Yo
 2. Ekstrak seluruh isi folder ke lokasi mana pun (mis. `D:\Apps\Cliepp-Portable\`).
 3. Jalankan **`Cliepp.exe`** (sudah termasuk `ffmpeg`, `ffprobe`, dan model deteksi wajah — tidak perlu instal Python).
 4. Buka **Pengaturan > AI / API Key** untuk mengisi penyedia AI pilihan Anda (`Gemini`, `Groq`, `OpenRouter`, `OpenAI`, atau endpoint lokal).
-5. Selama file `portable.txt` ada di sebelah `Cliepp.exe`, seluruh project, hasil render, `.env`, dan cache model otomatis tersimpan di folder **`.\data`**.
+5. Selama file `portable.txt` ada di sebelah `Cliepp.exe`, seluruh project, hasil render, `.env`, dan cache model otomatis tersimpan di folder **`.\data`** (khusus model Whisper juga bisa diarahkan ke drive lain di **Pengaturan > Transkrip**).
 
 ### 🔄 Pembaruan Otomatis (In-App Updater)
 
@@ -69,6 +70,21 @@ Aplikasi desktop Windows untuk memotong video panjang (file lokal atau tautan Yo
 
 - **Mode Portable** (`portable.txt` di sebelah `Cliepp.exe`): seluruh project, hasil export, `.env`, dan cache model disimpan di **`.\data`**.
 - File video lokal hanya direferensikan (*tidak disalin*), sehingga menghapus project tidak akan menghapus video asli Anda.
+
+<a name="-spesifikasi--requirements"></a>
+### 💻 Spesifikasi Sistem (Minimum & Recommended)
+
+Cliepp mendukung **Windows 10 (64-bit) ke atas** (Windows 10 versi 1809+ & Windows 11).
+
+| Komponen | Minimum | Recommended |
+|---|---|---|
+| **Sistem Operasi** | **Windows 10 64-bit** (versi 1809 / build 17763 atau lebih baru) | **Windows 10 22H2** atau **Windows 11 64-bit** |
+| **Prosesor (CPU)** | x64 **4-Core** dengan dukungan **AVX2** *(Intel Core i3 Gen 6+ / AMD Ryzen 3+)* | x64 **6–8 Core+** *(Intel Core i5/i7 Gen 10+ / AMD Ryzen 5 3600+)* |
+| **RAM** | **8 GB RAM** *(cukup untuk model Whisper `Low / small` & render 720p/1080p)* | **16 GB RAM+** *(nyaman untuk model `Medium Turbo INT8` / `Best Large-v3 Turbo` & proyek panjang)* |
+| **GPU / Grafis** | Integrated GPU (Intel UHD / AMD Vega) atau GTX 10-series *(fallback CPU `libx264` otomatis aktif)* | GPU dengan hardware encoder (**NVIDIA NVENC** GTX 1650/RTX+, **Intel QSV**, atau **AMD AMF**) |
+| **Penyimpanan** | **4 GB** ruang kosong *(~812 MB app portable + ~486 MB model `small` + hasil render)* | **15 GB+ SSD** *(untuk model `Medium` ~818 MB / `Best` ~1.62 GB & file export)* |
+| **Runtime** | **Microsoft Edge WebView2 Runtime** *(bawaan Windows 11 & mayoritas Windows 10 ter-update; FFmpeg, FFprobe, & MSVC runtime sudah dibundel)* | Windows 10/11 dengan **WebView2 Runtime** terbaru |
+| **Jaringan** | Internet untuk API AI (`Gemini`/`Groq`/dll) atau endpoint lokal (`Ollama`), serta unduh model awal | Koneksi stabil untuk impor YouTube, auto-update, & unduh model HuggingFace |
 
 ---
 
@@ -82,7 +98,7 @@ Windows desktop application that turns long videos (local files or YouTube URLs)
 | Area | Capabilities |
 |---|---|
 | **AI Clip Selection** | Generate **1–30 clips** at once via custom prompts (*Moments to find*) or full-video analysis, complete with viral score (`0–100`), opening hook, and upload-ready social captions & hashtags. |
-| **Transcript, Diarization & Whisper Tiers** | Switch freely between multilingual Whisper tiers in **Settings > Transcript** (**Low**: `small`, **Medium**: `Turbo INT8`, **Best**: `Large-v3 Turbo`, or paste a custom HuggingFace repo URL), **2–6 speaker** separation, AI translation preserving speakers, AI typo review, timeline `double-click` edit, and **Space-to-add-word** in the floating Word Popup. |
+| **Transcript, Diarization & Whisper Tiers** | Switch freely between multilingual Whisper tiers in **Settings > Transcript** (**Low**: `small`, **Medium**: `Turbo INT8`, **Best**: `Large-v3 Turbo`, or paste a custom HuggingFace repo URL) and choose any storage drive/folder, **2–6 speaker** separation, AI translation preserving speakers, AI typo review, & **Space-to-add-word**. |
 | **OBS-Style Dual Preview & Framing** | Side-by-side **EDIT** + **OUTPUT** canvases, **Split 35% / 65%** default layout, MediaPipe face tracking, blur/center/layout presets, and TikTok/Reels/Shorts safe-area guides. |
 | **Timeline, Audio & VFX** | Smooth cut transitions (`Fade`, `Fade White`, `Fade Black`, `Slide`), Audio & SFX track with waveform & volume keyframes, background removal (`MediaPipe` / `U2NetP` / chroma key), overlays, and inline `+ Add custom clip`. |
 | **Caption Styling & Brand Kit** | Presets + animations (`Pop`, `Bounce`, `Highlight`, `Fade`, `Rise`, `Zoom`, `Typewriter`), full Windows font support, watermark, intro/outro, and styled hooks. |
@@ -93,7 +109,21 @@ Windows desktop application that turns long videos (local files or YouTube URLs)
 1. Download **`Cliepp-Portable-win64.zip`** from **[Releases](https://github.com/zhapers/Cliepp/releases/latest)**.
 2. Extract anywhere and launch **`Cliepp.exe`** (includes bundled FFmpeg, FFprobe, and face detection model; no Python setup required).
 3. Configure your AI provider in **Settings > AI / API Key** (free tiers like Gemini/Groq or local OpenAI-compatible endpoints work out of the box).
-4. Projects, `.env`, renders, and downloaded Whisper caches stay neatly inside **`.\data`** whenever `portable.txt` is present.
+4. Projects, `.env`, renders, and downloaded Whisper caches stay neatly inside **`.\data`** whenever `portable.txt` is present (Whisper models can also be pointed to any custom drive/folder in **Settings > Transcript**).
+
+### 💻 System Requirements (Windows 10 & Up)
+
+Cliepp supports **Windows 10 (64-bit) and newer** (Windows 10 1809+ & Windows 11).
+
+| Component | Minimum | Recommended |
+|---|---|---|
+| **OS** | **Windows 10 64-bit** (version 1809 / build 17763 or newer) | **Windows 10 22H2** or **Windows 11 64-bit** |
+| **CPU** | x64 **4-Core** with **AVX2** support *(Intel Core i3 6th Gen+ / AMD Ryzen 3+)* | x64 **6–8 Core+** *(Intel Core i5/i7 10th Gen+ / AMD Ryzen 5 3600+)* |
+| **Memory (RAM)** | **8 GB RAM** *(sufficient for Whisper `Low / small` & 720p/1080p exports)* | **16 GB RAM+** *(recommended for `Medium Turbo INT8` / `Best Large-v3 Turbo` & long videos)* |
+| **GPU** | Integrated GPU (Intel UHD / Radeon) or GTX 10-series *(CPU `libx264` fallback included)* | Hardware-encoding GPU (**NVIDIA NVENC** GTX 1650/RTX+, **Intel QSV**, or **AMD AMF**) |
+| **Storage** | **4 GB** free space *(~812 MB portable app + ~486 MB `small` model + exports)* | **15 GB+ SSD** *(for `Medium` ~818 MB / `Best` ~1.62 GB Whisper models & exports)* |
+| **Runtime** | **Microsoft Edge WebView2 Runtime** *(built into Windows 11 & updated Windows 10; FFmpeg, FFprobe, & MSVC runtime are bundled)* | Up-to-date Windows 10/11 **WebView2 Runtime** |
+| **Network** | Internet for AI provider APIs (`Gemini`/`Groq`/etc.) or local LLM (`Ollama`), plus first-time model downloads | Stable broadband for YouTube import, auto-update, & HuggingFace downloads |
 
 ### 🔌 Penyedia AI yang Didukung / Supported AI Providers
 
