@@ -49,9 +49,9 @@ Aplikasi desktop Windows untuk memotong video panjang (file lokal atau tautan Yo
 | **AI Highlights & Sosial Media** | Pilih **1–30 klip** sekaligus berdasarkan prompt (*Moments to find*) atau otomatis, lengkap dengan skor viral `0–100`, kalimat hook, serta deskripsi + tagar siap upload. |
 | **Transkrip & Pemilih Model Whisper** | Bebas pilih model Whisper multibahasa di **Pengaturan > Transkrip** (**Low**: `small`, **Medium**: `Turbo INT8`, **Best**: `Large-v3 Turbo`, atau tempel link HuggingFace kustom) serta pilih folder simpan di drive mana saja (`C:\`/`D:\`), deteksi **2–6 pembicara**, terjemahan AI, periksa ejaan AI, & **Spasi = kata baru otomatis**. |
 | **Dual Preview & Tata Letak** | Pratinjau ganda ala OBS (**EDIT** + **OUTPUT** hasil export), default **Split 35% / 65%** yang bisa digeser & disimpan sebagai preset, *face tracking* MediaPipe, PiP, Blur, Center, dan *Safe Area Guides* TikTok/Reels/Shorts. |
-| **Timeline & Audio/SFX** | Track Video, Audio & SFX dengan waveform, *fade in/out*, keyframe volume, transisi halus antar segmen (`Fade`, `Fade White`, `Fade Black`, `Slide`), overlay teks/gambar/video/cutout (*background removal*), serta tombol cepat `+ Tambah klip custom`. |
-| **Animasi Takarir & Brand Kit** | Preset gaya + animasi (`Pop`, `Bounce`, `Highlight`, `Fade`, `Rise`, `Zoom`, `Typewriter`), pemakaian font sistem Windows apa saja, logo watermark, intro/outro otomatis, dan penyesuaian Hook. |
-| **Portable & In-App Updater** | Mode portable (`portable.txt` → semua data di `.\data`), notifikasi pembaruan otomatis langsung dari GitHub Releases tanpa token, dan sakelar **Auto-update** (on/off) di **Pengaturan > Pembaruan**. |
+| **Timeline & Audio/SFX** | Track Video, Audio & SFX dengan waveform, **15 SFX WAV bawaan** di tab **SFX** Studio, *fade in/out*, keyframe volume, transisi halus antar segmen (`Fade`, `Fade White`, `Fade Black`, `Slide`), overlay teks/gambar/video/cutout (*background removal*), serta tombol cepat `+ Tambah klip custom`. |
+| **Animasi Takarir & Brand Kit** | **20 preset gaya** (14 animasi: `Pop`, `Bounce`, `Slam`, `Slide`, `Blur In`, `Shake`, `Glow Pulse`, `Typewriter`, dll.) + **18 preset hook** (8 animasi), font sistem Windows apa saja, logo watermark, intro/outro otomatis, dan Brand Kit *rounded*. |
+| **Portable & In-App Updater** | Mode portable (`~503 MB` ekstrak / `~203 MB` zip penuh, semua data di `.\data`), patch update inkremental **`~22 MB`** (`Cliepp-Update-win64.zip`), cek rilis GitHub otomatis tanpa token, dan sakelar **Auto-update otomatis**. |
 
 ### 📦 Cara Memasang & Menjalankan Versi Portable
 
@@ -82,7 +82,7 @@ Cliepp mendukung **Windows 10 (64-bit) ke atas** (Windows 10 versi 1809+ & Windo
 | **Prosesor (CPU)** | x64 **4-Core** dengan dukungan **AVX2** *(Intel Core i3 Gen 6+ / AMD Ryzen 3+)* | x64 **6–8 Core+** *(Intel Core i5/i7 Gen 10+ / AMD Ryzen 5 3600+)* |
 | **RAM** | **8 GB RAM** *(cukup untuk model Whisper `Low / small` & render 720p/1080p)* | **16 GB RAM+** *(nyaman untuk model `Medium Turbo INT8` / `Best Large-v3 Turbo` & proyek panjang)* |
 | **GPU / Grafis** | Integrated GPU (Intel UHD / AMD Vega) atau GTX 10-series *(fallback CPU `libx264` otomatis aktif)* | GPU dengan hardware encoder (**NVIDIA NVENC** GTX 1650/RTX+, **Intel QSV**, atau **AMD AMF**) |
-| **Penyimpanan** | **4 GB** ruang kosong *(~812 MB app portable + ~486 MB model `small` + hasil render)* | **15 GB+ SSD** *(untuk model `Medium` ~818 MB / `Best` ~1.62 GB & file export)* |
+| **Penyimpanan** | **4 GB** ruang kosong *(~503 MB app portable + ~486 MB model `small` + hasil render)* | **15 GB+ SSD** *(untuk model `Medium` ~818 MB / `Best` ~1.62 GB & file export)* |
 | **Runtime** | **Microsoft Edge WebView2 Runtime** *(bawaan Windows 11 & mayoritas Windows 10 ter-update; FFmpeg, FFprobe, & MSVC runtime sudah dibundel)* | Windows 10/11 dengan **WebView2 Runtime** terbaru |
 | **Jaringan** | Internet untuk API AI (`Gemini`/`Groq`/dll) atau endpoint lokal (`Ollama`), serta unduh model awal | Koneksi stabil untuk impor YouTube, auto-update, & unduh model HuggingFace |
 
@@ -100,9 +100,9 @@ Windows desktop application that turns long videos (local files or YouTube URLs)
 | **AI Clip Selection** | Generate **1–30 clips** at once via custom prompts (*Moments to find*) or full-video analysis, complete with viral score (`0–100`), opening hook, and upload-ready social captions & hashtags. |
 | **Transcript, Diarization & Whisper Tiers** | Switch freely between multilingual Whisper tiers in **Settings > Transcript** (**Low**: `small`, **Medium**: `Turbo INT8`, **Best**: `Large-v3 Turbo`, or paste a custom HuggingFace repo URL) and choose any storage drive/folder, **2–6 speaker** separation, AI translation preserving speakers, AI typo review, & **Space-to-add-word**. |
 | **OBS-Style Dual Preview & Framing** | Side-by-side **EDIT** + **OUTPUT** canvases, **Split 35% / 65%** default layout, MediaPipe face tracking, blur/center/layout presets, and TikTok/Reels/Shorts safe-area guides. |
-| **Timeline, Audio & VFX** | Smooth cut transitions (`Fade`, `Fade White`, `Fade Black`, `Slide`), Audio & SFX track with waveform & volume keyframes, background removal (`MediaPipe` / `U2NetP` / chroma key), overlays, and inline `+ Add custom clip`. |
-| **Caption Styling & Brand Kit** | Presets + animations (`Pop`, `Bounce`, `Highlight`, `Fade`, `Rise`, `Zoom`, `Typewriter`), full Windows font support, watermark, intro/outro, and styled hooks. |
-| **Portable & Auto-Updater** | Self-contained portable folder (`Cliepp-Portable`) keeping all data in `.\data`, top-bar GitHub Release update notifications without requiring a token, and an **Auto-update** on/off switch in **Settings > Updates**. |
+| **Timeline, Audio & VFX** | Smooth cut transitions (`Fade`, `Fade White`, `Fade Black`, `Slide`), **15 built-in WAV SFX** in Studio's **SFX** rail tab, Audio & SFX waveform & volume keyframes, background removal (`MediaPipe` / `U2NetP` / chroma key), overlays, and `+ Add custom clip`. |
+| **Caption Styling & Brand Kit** | **20 caption presets** (14 animations: `Pop`, `Bounce`, `Slam`, `Slide`, `Blur In`, `Shake`, `Glow Pulse`, `Typewriter`, etc.) + **18 hook presets** (8 animations), full Windows fonts, watermark, intro/outro, and styled hooks. |
+| **Portable & Auto-Updater** | Self-contained portable folder (`~503 MB` extracted / `~203 MB` full zip, all data in `.\data`), **`~22 MB`** incremental patch updates (`Cliepp-Update-win64.zip`), token-free GitHub update alerts, and **Auto-update** on/off switch in **Settings > Updates**. |
 
 ### 📦 Portable Quick Start
 
@@ -121,7 +121,7 @@ Cliepp supports **Windows 10 (64-bit) and newer** (Windows 10 1809+ & Windows 11
 | **CPU** | x64 **4-Core** with **AVX2** support *(Intel Core i3 6th Gen+ / AMD Ryzen 3+)* | x64 **6–8 Core+** *(Intel Core i5/i7 10th Gen+ / AMD Ryzen 5 3600+)* |
 | **Memory (RAM)** | **8 GB RAM** *(sufficient for Whisper `Low / small` & 720p/1080p exports)* | **16 GB RAM+** *(recommended for `Medium Turbo INT8` / `Best Large-v3 Turbo` & long videos)* |
 | **GPU** | Integrated GPU (Intel UHD / Radeon) or GTX 10-series *(CPU `libx264` fallback included)* | Hardware-encoding GPU (**NVIDIA NVENC** GTX 1650/RTX+, **Intel QSV**, or **AMD AMF**) |
-| **Storage** | **4 GB** free space *(~812 MB portable app + ~486 MB `small` model + exports)* | **15 GB+ SSD** *(for `Medium` ~818 MB / `Best` ~1.62 GB Whisper models & exports)* |
+| **Storage** | **4 GB** free space *(~503 MB portable app + ~486 MB `small` model + exports)* | **15 GB+ SSD** *(for `Medium` ~818 MB / `Best` ~1.62 GB Whisper models & exports)* |
 | **Runtime** | **Microsoft Edge WebView2 Runtime** *(built into Windows 11 & updated Windows 10; FFmpeg, FFprobe, & MSVC runtime are bundled)* | Up-to-date Windows 10/11 **WebView2 Runtime** |
 | **Network** | Internet for AI provider APIs (`Gemini`/`Groq`/etc.) or local LLM (`Ollama`), plus first-time model downloads | Stable broadband for YouTube import, auto-update, & HuggingFace downloads |
 
