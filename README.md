@@ -52,6 +52,7 @@ Aplikasi desktop Windows untuk memotong video panjang (file lokal atau tautan Yo
 | **Timeline & Audio/SFX** | Track Video, Audio & SFX dengan waveform, **15 SFX WAV bawaan** di tab **SFX** Studio, *fade in/out*, keyframe volume, transisi halus antar segmen (`Fade`, `Fade White`, `Fade Black`, `Slide`), overlay teks/gambar/video/cutout (*background removal*), serta tombol cepat `+ Tambah klip custom`. |
 | **Animasi Takarir & Brand Kit** | **20 preset gaya** (14 animasi: `Pop`, `Bounce`, `Slam`, `Slide`, `Blur In`, `Shake`, `Glow Pulse`, `Typewriter`, dll.) + **18 preset hook** (8 animasi), font sistem Windows apa saja, logo watermark, intro/outro otomatis, dan Brand Kit *rounded*. |
 | **Portable & In-App Updater** | Mode portable (`~503 MB` ekstrak / `~203 MB` zip penuh, semua data di `.\data`), patch update inkremental **`~22 MB`** (`Cliepp-Update-win64.zip`), cek rilis GitHub otomatis tanpa token, dan sakelar **Auto-update otomatis**. |
+| **Manajemen Penyimpanan** | Tab **Pengaturan > Penyimpanan** untuk pilih drive/folder data utama di luar `C:` (otomatis ke non-sistem saat tidak portable), pemetaan folder `Permanen` vs `Cache`/`Temp`, pembersihan cache/file yatim 1-klik, dan migrasi data lama dari `AppData`. |
 
 ### 📦 Cara Memasang & Menjalankan Versi Portable
 
@@ -103,6 +104,7 @@ Windows desktop application that turns long videos (local files or YouTube URLs)
 | **Timeline, Audio & VFX** | Smooth cut transitions (`Fade`, `Fade White`, `Fade Black`, `Slide`), **15 built-in WAV SFX** in Studio's **SFX** rail tab, Audio & SFX waveform & volume keyframes, background removal (`MediaPipe` / `U2NetP` / chroma key), overlays, and `+ Add custom clip`. |
 | **Caption Styling & Brand Kit** | **20 caption presets** (14 animations: `Pop`, `Bounce`, `Slam`, `Slide`, `Blur In`, `Shake`, `Glow Pulse`, `Typewriter`, etc.) + **18 hook presets** (8 animations), full Windows fonts, watermark, intro/outro, and styled hooks. |
 | **Portable & Auto-Updater** | Self-contained portable folder (`~503 MB` extracted / `~203 MB` full zip, all data in `.\data`), **`~22 MB`** incremental patch updates (`Cliepp-Update-win64.zip`), token-free GitHub update alerts, and **Auto-update** on/off switch in **Settings > Updates**. |
+| **Storage & Cleanup** | Dedicated **Settings > Storage** tab to pick drives/custom workspace paths off `C:`, view `Permanent` vs `Cache`/`Temp` disk usage, clean leftovers/orphans safely, and migrate legacy `AppData` projects/models. |
 
 ### 📦 Portable Quick Start
 
